@@ -66,7 +66,8 @@ dst/darwin-arm64/betula: dst $(ALL_FILES)
 dst/darwin-amd64/betula: dst $(ALL_FILES)
 	CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -o dst/darwin-amd64/betula ./cmd/betula
 
-INKSCAPE ?= /Applications/Inkscape.app/Contents/MacOS/inkscape --export-area-snap --export-png-antialias=1
+#INKSCAPE ?= /Applications/Inkscape.app/Contents/MacOS/inkscape --export-area-snap --export-png-antialias=1
+INKSCAPE ?= inkscape
 web/pix/favicon.png: web/pix/favicon.svg
 	$(INKSCAPE) -w 32 -h 32 $< -o $@
 web/pix/icon-192.png: web/pix/favicon.svg
